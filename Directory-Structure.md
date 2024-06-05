@@ -5,6 +5,6 @@
 | `/extremes`     | Contains the timelines for extreme fights.                        |
 | `/raids`        | Contains the timelines for savage fights.                         |
 | `/ultimates`    | Contains the timelines for ultimate fights.                       |
-| `calendar.yaml` | Contains a list of events to be shown on https://thaliak.com/calendar. |
+| `calendar.yaml` | Contains a list of events to be shown on <https://thaliak.com/calendar>. |
 | `metadata.yaml` | Required metadata injected into server-side code at runtime. Do not modify this. |
 | `recent.yaml`   | A list of recent fights that will be shown at the top of Thaliak's home page. |
