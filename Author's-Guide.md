@@ -1,5 +1,3 @@
-# Author's Guide
-
 This author's guide describes common style rules to maintain a level of
 uniformity in all of Thaliak's guides so as to not jar readers when
 they go from one guide to another. In short: it should not be obvious
