@@ -27,7 +27,11 @@ properties:
 | `graphing`      | Graphing data (used to define interactive diagrams). |
 
 For more information on the properties that each status, action, etc. can have,
-check some of the existing timelines or review the JSON schema.
+check some of the existing timelines or review the JSON schema. Please be aware that
+Thaliak automatically retrieves whatever additional data it can from the game files
+itself, so properties such as an action's or status effect's name or its damage type
+should *not* be specified unless the game files do not provide this information themselves.
+
 Full documentation on every available property may come later.
 
 ## Timeline text
@@ -71,13 +75,53 @@ In addition, all HTML is valid in descriptions but should be avoided if possible
 The following values are valid for the icon (`[i:ICON]`) placeholder:
 
 * <img src="https://thaliak.com/images/sub-icons/tank.png" alt="tank" width="24" height="24" /> `[i:tank]`
-* <img src="https://thaliak.com/images/sub-icons/healer.png" width="24" height="24" /> `[i:healer]`
-* <img src="https://thaliak.com/images/sub-icons/dps.png" width="24" height="24" /> `[i:dps]`
-* <img src="https://thaliak.com/images/sub-icons/melee.png" width="24" height="24" /> `[i:melee]`
-* <img src="https://thaliak.com/images/sub-icons/ranged.png" width="24" height="24" /> `[i:ranged]`
-* <img src="https://thaliak.com/images/sub-icons/pranged.png" width="24" height="24" /> `[i:pranged]`
-* <img src="https://thaliak.com/images/sub-icons/caster.png" width="24" height="24" /> `[i:caster]`
-* <img src="https://thaliak.com/images/sub-icons/circle.svg" width="24" height="24" /> `[i:circle]`
-* <img src="https://thaliak.com/images/sub-icons/cross.svg" width="24" height="24" /> `[i:cross]`
-* <img src="https://thaliak.com/images/sub-icons/square.svg" width="24" height="24" /> `[i:square]`
-* <img src="https://thaliak.com/images/sub-icons/triangle.svg" width="24" height="24" /> `[i:triangle]`
+* <img src="https://thaliak.com/images/sub-icons/healer.png" alt="healer" width="24" height="24" /> `[i:healer]`
+* <img src="https://thaliak.com/images/sub-icons/dps.png" alt="dps" width="24" height="24" /> `[i:dps]`
+* <img src="https://thaliak.com/images/sub-icons/melee.png" alt="melee" width="24" height="24" /> `[i:melee]`
+* <img src="https://thaliak.com/images/sub-icons/ranged.png" alt="ranged" width="24" height="24" /> `[i:ranged]`
+* <img src="https://thaliak.com/images/sub-icons/pranged.png" alt="pranged" width="24" height="24" /> `[i:pranged]`
+* <img src="https://thaliak.com/images/sub-icons/caster.png" alt="caster" width="24" height="24" /> `[i:caster]`
+* <img src="https://thaliak.com/images/sub-icons/circle.svg" alt="circle" width="24" height="24" /> `[i:circle]`
+* <img src="https://thaliak.com/images/sub-icons/cross.svg" alt="cross" width="24" height="24" /> `[i:cross]`
+* <img src="https://thaliak.com/images/sub-icons/square.svg" alt="square" width="24" height="24" /> `[i:square]`
+* <img src="https://thaliak.com/images/sub-icons/triangle.svg" alt="triangle" width="24" height="24" /> `[i:triangle]`
+
+## Generating a timeline
+
+Since timelines use millisecond-precision for each action, writing one from
+scratch would be a ludicrous (and borderline impossible) amount of work.
+To lay the groundwork for your timeline, use the provided
+[timeline-generator](https://github.com/thaliakcom/timeline-generator)
+utility. Clone the repository, then follow the instructions in the README
+to automatically generate a full scaffold for a timeline from an fflogs log.
+
+The utility works by extracting all enemy actions (under the `Casts` tab
+in fflogs). However, the utility isn't perfect, so there are some gotchas,
+such as the following:
+
+* To ensure all actions from the fight are included in the timeline, you should
+  use a log that wipes to enrage. For fights with multiple enrages (such as ultimates),
+  you should pick one log per enrage and manually merge them afterwards. Since
+  the exact timestamps of each of these logs are likely to be different, you can
+  use the provided `adjust-timestamps.mjs` script to add an offset to all timestamps
+  of a later log to bring it back in line with the timestamps you already have.
+* Whenever it encounters a new action, it automatically generates a new
+  entry under the `actions` property in the YAML, using a kebab-cased version
+  of the action as its key. If there are multiple actions with *different*
+  in-game IDs but the same name, the utility adds a `...-1`, `...-2`, etc to the
+  key. You should check if the actions are actually distinct enough to warrant unique
+  entries in the `actions` table, and if so, give them a new, more descriptive key
+  and name.
+* The utility automatically adds entries to an action's `children` if multiple
+  actions with the same name appear in sequence. In some cases, this can mistakenly
+  lead to a circular recursion, where an action is simultaneously a child and its
+  parent. You must resolve such issues manually.
+* Beyond that, the utility does not automatically add entries to an action's `children`,
+  so most of the time you'll have to define an action's `children` yourself. You
+  can use the provided `make-children.mjs` script to convert entries with an absolute
+  timestamp (under `timeline:`) to entries with a relative timestamp (under `children:`).
+* For actions that deal damage, the utility automatically generates the average
+  damage number (excluding tanks and any outliers, for instance party members
+  with an unintended vuln stack) and writes it into the YAML. Despite this, you should
+  still check each damage value to ensure it looks plausible.
+* Status effects are not processed by the utility and must be added yourself.
