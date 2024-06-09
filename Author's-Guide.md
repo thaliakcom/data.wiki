@@ -36,24 +36,19 @@ revisioning pass from contributors.)
   *Bad example: Players should check the side of the cleave, then move to the
   opposite side.*  
   *Good example: Check the side of the cleave, then move to the opposite side.*
-* Use "deal" in the context of damage being dealt to players. If possible, prefer
-  saying that an attack *deals damage*
-  (rather than that players *take damage*).  
-  *Example: The attack **deals** approximately x damage.*
-* Use "inflict (on)" in the context of harmful status effects being applied.  
-  *Example: The attack **inflicts** x on all supports.*
-* When describing how much damage an ability deals, use the descriptors
-  "minimal", "mild", "moderate", "heavy", or "massive". Unless an action
-  always deals a fixed amount of damage, the exact damage amounts should
-  be specified via the `damage` property instead.  
-  *Bad example: The attack hits, dealing medium damage and ...*  
-  *Good example: The attack hits, dealing moderate damage and ...*
-* Use "player(s)" instead of "party member(s)" or similar terms for conciseness.  
-  *Bad example: All party members receive ...*  
-  *Good example: All players receive ...*
-* Use "kill" instead of "down", "KO", or other terms.  
-  *Bad example: Any players hit are downed instantly.*  
-  *Good example: Any playerse hit are killed instantly.*
+
+### Wording
+
+| Instead of                     | Use this                                        | Context                                    |
+| ------------------------------ | ----------------------------------------------- | ------------------------------------------ |
+| to do/inflict damage           | to deal damage                                  | Damage is dealt to players or enemies.     |
+| to apply a status effect       | to inflict a status effect                      | A **harmful** status takes effect.         |
+| to inflict a status effect     | to apply a status effect                        | A **beneficial** status takes effect.      |
+| little, medium, a lot of       | minimal, mild, moderate, heavy, massive, lethal | Amount of damage dealt by an attack. Don't specify exact damage values in descriptions unless the attack always deals a fixed amount of damage. (That's what the `damage` property is for.) |
+| character, party member        | player                                          | |
+| to down, KO, incapacitate      | kill, death                                     | When referring to players' or enemies' HP being reduced to 0. |
+| to make                        | to render                                       | Primarily when referring to the effect of statuses, e.g. *Renders any damage taken lethal.* |
+| affected players               | afflicted players                               | Referring to players under the effect of a harmful status effect. |
 
 ## Structure
 
