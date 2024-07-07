@@ -43,7 +43,7 @@ revisioning pass from contributors.)
 | ------------------------------ | ----------------------------------------------- | ------------------------------------------ |
 | to do/inflict damage           | to deal damage                                  | Damage is dealt to players or enemies.     |
 | to apply a status effect       | to inflict a status effect                      | A **harmful** status takes effect.         |
-| to inflict a status effect     | to apply a status effect                        | A **beneficial** status takes effect.      |
+| to apply a status effect       | to grant a status effect                        | A **beneficial** status takes effect.      |
 | little, medium, a lot of       | minimal, mild, moderate, heavy, massive, lethal | Amount of damage dealt by an attack. Don't specify exact damage values in descriptions unless the attack always deals a fixed amount of damage. (That's what the `damage` property is for.) |
 | character, party member        | player                                          | |
 | to down, KO, incapacitate      | kill, death                                     | When referring to players' or enemies' HP being reduced to 0. |
