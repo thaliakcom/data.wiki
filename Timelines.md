@@ -86,6 +86,19 @@ The following values are valid for the icon (`[i:ICON]`) placeholder:
 * <img src="https://thaliak.com/images/sub-icons/square.svg" alt="square" width="24" height="24" /> `[i:square]`
 * <img src="https://thaliak.com/images/sub-icons/triangle.svg" alt="triangle" width="24" height="24" /> `[i:triangle]`
 
+## Tools for writing a timeline
+
+It is **strongly** recommended that you use Visual Studio Code in conjunction
+with the
+[Red Hat YAML Language Support](https://marketplace.visualstudio.com/items?itemName=thaliak.thaliak-timeline-linter)
+extension to get code completion and syntax highlighting for the basic structure
+of a timeline file and see errors when your file violates the schema.
+
+Additionally, we now have
+[our very own language server](https://marketplace.visualstudio.com/items?itemName=thaliak.thaliak-timeline-linter),
+which further enhances the timeline editing experience by adding syntax highlighting,
+code completion, and symbol resolution for placeholders (such as `[a:mountain-fire]`).
+
 ## Generating a timeline
 
 Since timelines use millisecond-precision for each action, writing one from
