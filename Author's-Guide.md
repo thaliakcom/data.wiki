@@ -16,6 +16,12 @@ minor mistakes, not to rewrite the entire guide for a contributor. If too many
 style errors are found during proofing, the submission team may request another
 revisioning pass from contributors.)
 
+**It is strongly recommended to utilize the official
+[Red Hat YAML VSCode Extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml)
+alongside our own
+[VSCode extension](https://marketplace.visualstudio.com/items?itemName=thaliak.thaliak-timeline-linter)
+to find and fix as many errors as possible before you submit your pull request.**
+
 ## Language/Phrasing
 
 * Prefer to use active language rather than passive language.  

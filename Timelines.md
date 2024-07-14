@@ -65,6 +65,8 @@ The following placeholders are valid:
 | `[TEXT](ms:SHAPE)`         | `[conal](ms:cone)`                         | Like `[ms:SHAPE]`, but instead of using the name of the mechanic shape for the button, uses `TEXT` instead. |
 | `[st:STATUS_TYPE(:d)(:c)]` | `[st:dot]` `[st:dot:d]` `[st:dot:c]`       | Replaced with a button that opens a dialog to explain the status effect type in more detail. `STATUS_TYPE` must be a key from `enums/status-types.yaml`. |
 | `[TEXT](st:STATUS_TYPE)`   | `[damage over time](st:dot)`               | Like `[st:STATUS_TYPE]`, but instead of using the name of the status effect type for the button, uses `TEXT` instead. |
+| `[dt:DAMAGE_TYPE(:d)(:c)]` | `[dt:physical]` `[st:physical:d]`          | Replaced with a button that opens a dialog to explain the damage type in more detail. `DAMAGE_TYPE` must be a key from `enums/damage-types.yaml`. |
+| `[TEXT](dt:DAMAGE_TYPE)`   | `[physical damage](dt:physical)`           | Like `[dt:DAMAGE_TYPE]`, but instead of using the name of the damage type for the button, uses `TEXT` instead. |
 | `[i:ICON]`                 | `[i:caster]`                               | Replaced with the specified icon. See below for a list of valid icons. |
 | `:unverified(TEXT)`        | `:unverified(always hits twice)`           | Highlights a given piece of text with the disclaimer that the information is unverified and may be false. |
 
